@@ -467,6 +467,9 @@ export default function AdminPage() {
             <p className="text-sm text-[#6B7280]">Provider approval, verification & trust management</p>
           </div>
           <div className="flex items-center flex-wrap gap-2 justify-end">
+            <a href="/unete" className="text-sm font-semibold text-white bg-[#D4A017] hover:bg-[#C4900D] rounded-lg px-3 py-1.5">
+              List your service
+            </a>
             <a href="/" className="text-sm text-[#6B7280] hover:text-[#1B4332]">← Volver al sitio</a>
             <button
               type="button"

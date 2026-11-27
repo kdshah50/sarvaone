@@ -189,10 +189,6 @@ function HeaderInner() {
                 {lang === "en" ? "Log in" : "Entrar"}
               </Link>
             )}
-            <Link href={hrefWithLang("/unete", lang)}
-              className="text-sm font-semibold px-4 py-2 rounded-xl border border-[#1B4332] text-[#1B4332] hover:bg-[#1B4332] hover:text-white transition-colors hidden sm:inline-flex">
-              {lang === "en" ? "List your service" : "Únete"}
-            </Link>
             <CartHeaderLink lang={lang} />
             <button onClick={() => setShowSell(true)}
               className="bg-[#D4A017] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-[#C4900D] transition-colors">

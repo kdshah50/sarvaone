@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import type { Lang } from "@/lib/i18n-lang";
 
 type Props = {
@@ -58,8 +59,8 @@ function googleMapsHref(pickup: string, dropoff: string): string | null {
 
 export default function RideTripStaticMap({ pickup, dropoff, lang = "en", className = "" }: Props) {
   const es = lang === "es";
-  const src = googleEmbedSrc(pickup, dropoff, lang);
-  const href = googleMapsHref(pickup, dropoff);
+  const src = useMemo(() => googleEmbedSrc(pickup, dropoff, lang), [pickup, dropoff, lang]);
+  const href = useMemo(() => googleMapsHref(pickup, dropoff), [pickup, dropoff]);
 
   if (!src || !href) {
     return (
@@ -72,6 +73,7 @@ export default function RideTripStaticMap({ pickup, dropoff, lang = "en", classN
   return (
     <div className={className}>
       <iframe
+        key={src}
         title={es ? "Ruta en Google Maps" : "Driving route on Google Maps"}
         src={src}
         className="w-full h-48 rounded-xl border border-[#E5E0D8] bg-[#E8E4DC]"

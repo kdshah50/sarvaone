@@ -102,7 +102,12 @@ export default function ServiceQuoteSellerRequestPanel({
         </div>
       ) : null}
       {tripAddresses ? (
-        <RideTripStaticMap pickup={tripAddresses.pickup} dropoff={tripAddresses.dropoff} lang={lang} />
+        <RideTripStaticMap
+          key={`${tripAddresses.pickup}\0${tripAddresses.dropoff}`}
+          pickup={tripAddresses.pickup}
+          dropoff={tripAddresses.dropoff}
+          lang={lang}
+        />
       ) : null}
       {freq ? (
         <p className="text-[11px] text-[#047857]">

@@ -99,6 +99,8 @@ export function buyerContactFromMetadata(meta: ServiceQuoteMetadata | null | und
     contactPhone: meta.contactPhone,
     whatsappPhone: meta.whatsappPhone ?? null,
     serviceAddress: meta.serviceAddress,
+    pickupAddress: meta.pickupAddress?.trim() || null,
+    dropoffAddress: meta.dropoffAddress?.trim() || null,
     preferredAt: meta.preferredAt,
   };
 }
@@ -116,6 +118,8 @@ export function buyerContactPrefillFromMetadata(
     contactPhone: meta.contactPhone,
     whatsappPhone: meta.whatsappPhone ?? null,
     serviceAddress: meta.serviceAddress,
+    pickupAddress: meta.pickupAddress?.trim() || null,
+    dropoffAddress: meta.dropoffAddress?.trim() || null,
   };
 }
 

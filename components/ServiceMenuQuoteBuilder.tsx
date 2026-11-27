@@ -30,6 +30,12 @@ import {
 } from "@/lib/service-quote-vertical";
 import { TRANSPORT_APP_SERVICE } from "@/lib/provider-services";
 import { formatUsdCents } from "@/lib/money";
+import { parseRideTripAddresses } from "@/lib/ride-trip-addresses";
+import dynamic from "next/dynamic";
+
+const RideTripStaticMap = dynamic(() => import("@/components/ride/RideTripStaticMap"), {
+  ssr: false,
+});
 
 export type QuoteBuilderPayload = {
   totalCents: number;
@@ -119,6 +125,26 @@ export default function ServiceMenuQuoteBuilder({
     if (initialBuyerContact.lastName && !contactLastName) setContactLastName(initialBuyerContact.lastName);
     if (initialBuyerContact.contactPhone && !contactPhone) setContactPhone(initialBuyerContact.contactPhone);
     if (initialBuyerContact.serviceAddress && !serviceAddress) setServiceAddress(initialBuyerContact.serviceAddress);
+    if (initialBuyerContact.pickupAddress && !pickupAddress) setPickupAddress(initialBuyerContact.pickupAddress);
+    if (initialBuyerContact.dropoffAddress && !dropoffAddress) setDropoffAddress(initialBuyerContact.dropoffAddress);
+    if (
+      !pickupAddress &&
+      !dropoffAddress &&
+      !initialBuyerContact.pickupAddress?.trim() &&
+      !initialBuyerContact.dropoffAddress?.trim() &&
+      initialBuyerContact.serviceAddress
+    ) {
+      const parsed = parseRideTripAddresses(
+        {
+          serviceAddress: initialBuyerContact.serviceAddress,
+        },
+        null,
+      );
+      if (parsed) {
+        if (!pickupAddress) setPickupAddress(parsed.pickup);
+        if (!dropoffAddress) setDropoffAddress(parsed.dropoff);
+      }
+    }
   }, [
     variant,
     requiresBuyerContact,
@@ -127,6 +153,8 @@ export default function ServiceMenuQuoteBuilder({
     contactLastName,
     contactPhone,
     serviceAddress,
+    pickupAddress,
+    dropoffAddress,
   ]);
 
   useEffect(() => {
@@ -150,6 +178,14 @@ export default function ServiceMenuQuoteBuilder({
     variant === "buyer" &&
     providerSlug === TRANSPORT_APP_SERVICE &&
     transportMode === "custom";
+
+  const transportMapPreview = useMemo(() => {
+    if (!isTransportCustomRequest) return null;
+    const pickup = pickupAddress.trim();
+    const dropoff = dropoffAddress.trim();
+    if (pickup.length < 4 && dropoff.length < 4) return null;
+    return { pickup, dropoff };
+  }, [isTransportCustomRequest, pickupAddress, dropoffAddress]);
 
   const resolvedCartLines = useMemo(() => {
     if (cartLines.length > 0) return cartLines;
@@ -535,6 +571,14 @@ export default function ServiceMenuQuoteBuilder({
                   className="w-full rounded-lg border border-blue-200 bg-white px-2 py-1.5 text-[11px] outline-none focus:border-[#2563EB] disabled:opacity-50"
                 />
               </label>
+              {transportMapPreview ? (
+                <RideTripStaticMap
+                  key={`${transportMapPreview.pickup}\0${transportMapPreview.dropoff}`}
+                  pickup={transportMapPreview.pickup}
+                  dropoff={transportMapPreview.dropoff}
+                  lang={lang === "en" ? "en" : "es"}
+                />
+              ) : null}
             </>
           ) : (
             <label className="block space-y-0.5">
